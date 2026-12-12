@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Python ITA — Mini App</title>
+  <title>Pitone - Vetrina Prodotti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,22 +14,22 @@
       --surface: #0f1117;
       --surface-2: #161822;
       --surface-3: #1d202e;
-      --border: rgba(255, 255, 255, 0.07);
-      --border-hover: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
       --text: #f2f3f7;
-      --text-2: #8a8f9e;
-      --text-3: #4f5463;
+      --text-2: #9096a6;
+      --text-3: #575d6e;
       --py-blue: #4B8BBE;
-      --py-blue-light: #64A3D6;
-      --py-blue-dim: rgba(75, 139, 190, 0.12);
+      --py-blue-light: #69A8DB;
+      --py-blue-dim: rgba(75, 139, 190, 0.14);
       --py-yellow: #FFD43B;
-      --py-yellow-dim: rgba(255, 212, 59, 0.11);
+      --py-yellow-dim: rgba(255, 212, 59, 0.12);
       --green: #34d399;
       --green-dim: rgba(52, 211, 153, 0.12);
-      --red: #f87171;
-      --red-dim: rgba(248, 113, 113, 0.12);
+      --red: #e5484d;
+      --red-dim: rgba(229, 72, 77, 0.16);
       --radius: 16px;
-      --radius-sm: 11px;
+      --radius-sm: 12px;
       --radius-xs: 8px;
       --font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', monospace;
@@ -57,11 +57,10 @@
       background: var(--bg);
       position: relative;
       overflow-x: hidden;
-      padding-bottom: 92px;
+      padding-bottom: 88px;
       line-height: 1.45;
     }
 
-    /* Noise overlay */
     .noise-overlay {
       position: fixed;
       inset: 0;
@@ -72,16 +71,15 @@
       background-size: 180px;
     }
 
-    /* Ambient glow */
     body::before {
       content: '';
       position: fixed;
       top: -120px;
       left: 50%;
       transform: translateX(-50%);
-      width: 560px;
+      width: 580px;
       height: 360px;
-      background: radial-gradient(ellipse at center, rgba(75, 139, 190, 0.12) 0%, rgba(255, 212, 59, 0.05) 45%, transparent 72%);
+      background: radial-gradient(ellipse at center, rgba(75, 139, 190, 0.11) 0%, rgba(255, 212, 59, 0.04) 48%, transparent 74%);
       pointer-events: none;
       z-index: 0;
     }
@@ -96,8 +94,7 @@
 
     /* HEADER */
     .header {
-      padding: 20px 0 16px;
-      border-bottom: 1px solid var(--border);
+      padding: 20px 0 14px;
     }
 
     .header.hidden {
@@ -105,37 +102,47 @@
     }
 
     .header-inner {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
     }
 
-    .brand-center {
+    .brand-left {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      align-items: flex-start;
       text-align: left;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--py-yellow);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
     }
 
     .logo-ring {
       position: relative;
-      width: 58px;
-      height: 58px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      padding: 3px;
+      padding: 2px;
       background: linear-gradient(135deg, var(--py-blue), var(--py-yellow));
-      box-shadow: 0 0 28px rgba(75, 139, 190, 0.25), 0 0 48px rgba(255, 212, 59, 0.1);
+      box-shadow: 0 0 26px rgba(75, 139, 190, 0.22);
       flex-shrink: 0;
-    }
-
-    .logo-ring::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 212, 59, 0.15);
-      pointer-events: none;
+      justify-self: center;
     }
 
     .logo-img {
@@ -148,86 +155,28 @@
       pointer-events: none;
     }
 
-    .brand-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(120deg, var(--text) 30%, var(--py-yellow) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1.1;
-    }
-
-    .brand-tagline {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 3px;
-    }
-
-    .tag-pill-header {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--py-blue-light);
-      letter-spacing: 0.04em;
-    }
-
-    .tag-dot {
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: var(--text-3);
-    }
-
-    .header-meta {
+    .header-right {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 6px;
-      flex-shrink: 0;
+      text-align: right;
     }
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .worldwide-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .worldwide-sub {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
-      color: var(--green);
-      background: var(--green-dim);
-      border: 1px solid rgba(52, 211, 153, 0.22);
-      padding: 3px 9px;
-      border-radius: 20px;
-      letter-spacing: 0.03em;
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 6px var(--green);
-      animation: pulse-dot 2.2s ease-in-out infinite;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
-    }
-
-    .region-badge {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-2);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 20px;
-      letter-spacing: 0.04em;
+      color: var(--text-3);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: 2px;
     }
 
     /* VIEW HEADERS */
@@ -245,7 +194,6 @@
       color: var(--text);
     }
 
-    /* VIEWS */
     .view {
       display: none;
       animation: fadeUp 0.2s ease;
@@ -260,12 +208,13 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* CHIPS / CATEGORY BAR */
+    /* CATEGORY BAR */
     .category-bar {
       display: flex;
-      gap: 6px;
+      justify-content: center;
+      gap: 8px;
       overflow-x: auto;
-      padding: 14px 0 4px;
+      padding: 8px 0 6px;
       scrollbar-width: none;
     }
 
@@ -276,12 +225,14 @@
     .cat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 7px 14px;
-      border-radius: 24px;
-      font-family: var(--font);
-      font-size: 12.5px;
+      justify-content: center;
+      padding: 7px 18px;
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 10.5px;
       font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-2);
@@ -297,9 +248,9 @@
     }
 
     .cat-pill.active {
-      background: var(--py-blue-dim);
-      border-color: rgba(75, 139, 190, 0.45);
-      color: var(--py-blue-light);
+      background: var(--surface-3);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: var(--text);
     }
 
     /* CATALOG GRID */
@@ -308,12 +259,6 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       padding: 14px 0 10px;
-    }
-
-    @media (min-width: 520px) {
-      .catalog-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
     }
 
     .product-card {
@@ -330,7 +275,7 @@
 
     .product-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(75, 139, 190, 0.38);
+      border-color: var(--border-hover);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
@@ -338,14 +283,10 @@
       transform: scale(0.98);
     }
 
-    .product-card.oos {
-      opacity: 0.72;
-    }
-
     .product-thumb-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       background: var(--surface-2);
       overflow: hidden;
     }
@@ -360,40 +301,40 @@
     }
 
     .product-card:hover .product-thumb {
-      transform: scale(1.04);
+      transform: scale(1.03);
     }
 
-    .product-farm-badge {
+    .product-cat-badge {
       position: absolute;
-      top: 8px;
-      left: 8px;
+      top: 10px;
+      left: 10px;
       font-family: var(--mono);
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--py-yellow);
-      background: rgba(8, 9, 12, 0.84);
+      color: var(--text);
+      background: rgba(12, 14, 20, 0.78);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 212, 59, 0.28);
-      padding: 3px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 8px;
       border-radius: 6px;
     }
 
     .product-oos-badge {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      bottom: 10px;
+      left: 10px;
       font-family: var(--mono);
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--red);
-      background: rgba(8, 9, 12, 0.88);
-      border: 1px solid rgba(248, 113, 113, 0.38);
-      padding: 3px 7px;
+      color: #ff6b6b;
+      background: rgba(24, 10, 12, 0.9);
+      border: 1px solid rgba(229, 72, 77, 0.55);
+      padding: 4px 8px;
       border-radius: 6px;
     }
 
@@ -406,23 +347,20 @@
     }
 
     .product-name {
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text);
       line-height: 1.25;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
 
     .product-price-hint {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--py-yellow);
       font-weight: 600;
-      margin-top: auto;
-    }
-
-    .product-price-hint.oos-text {
-      color: var(--red);
+      margin-top: 1px;
     }
 
     /* VISTA DETTAGLIO PRODOTTO */
@@ -454,8 +392,8 @@
 
     .detail-video-frame {
       width: 100%;
-      max-width: 360px;
-      margin: 0 auto 14px;
+      max-width: 380px;
+      margin: 0 auto 16px;
       border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--border);
@@ -464,23 +402,11 @@
 
     .detail-video-frame video {
       width: 100%;
-      aspect-ratio: 9 / 14;
-      max-height: 60dvh;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
       display: block;
       background: var(--surface-2);
       pointer-events: none;
-    }
-
-    @media (max-width: 520px) {
-      .detail-video-frame {
-        max-width: 100%;
-      }
-
-      .detail-video-frame video {
-        aspect-ratio: 3 / 4;
-        max-height: 56dvh;
-      }
     }
 
     .detail-badges {
@@ -491,16 +417,16 @@
       flex-wrap: wrap;
     }
 
-    .detail-farm {
+    .detail-cat {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--py-yellow);
-      background: var(--py-yellow-dim);
-      border: 1px solid rgba(255, 212, 59, 0.25);
+      letter-spacing: 0.06em;
+      color: var(--py-blue-light);
+      background: var(--py-blue-dim);
+      border: 1px solid rgba(75, 139, 190, 0.3);
       padding: 3px 9px;
       border-radius: 6px;
     }
@@ -508,13 +434,13 @@
     .detail-oos {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--red);
+      letter-spacing: 0.06em;
+      color: #ff6b6b;
       background: var(--red-dim);
-      border: 1px solid rgba(248, 113, 113, 0.3);
+      border: 1px solid rgba(229, 72, 77, 0.45);
       padding: 3px 9px;
       border-radius: 6px;
     }
@@ -525,13 +451,14 @@
       letter-spacing: -0.02em;
       color: var(--text);
       margin-bottom: 4px;
+      text-transform: uppercase;
     }
 
     .detail-from {
       font-family: var(--mono);
       font-size: 12.5px;
       color: var(--text-2);
-      margin-bottom: 6px;
+      margin-bottom: 14px;
     }
 
     .detail-from strong {
@@ -540,55 +467,20 @@
       font-weight: 700;
     }
 
-    .detail-desc {
-      font-size: 13.5px;
-      color: var(--text-2);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .shipping-banner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: var(--radius-xs);
-      background: var(--py-blue-dim);
-      border: 1px solid rgba(75, 139, 190, 0.25);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--py-blue-light);
-      letter-spacing: 0.04em;
-      margin-bottom: 14px;
-    }
-
-    /* TIER LIST / QUANTITA' */
-    .tiers-section-label {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      margin-bottom: 8px;
-    }
-
     .tier-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .tier-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
+      padding: 13px 16px;
       border-radius: var(--radius-sm);
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
       cursor: pointer;
       transition: all 0.16s ease;
@@ -596,12 +488,12 @@
 
     .tier-row:hover {
       border-color: var(--border-hover);
-      background: var(--surface-3);
+      background: var(--surface-2);
     }
 
     .tier-row.selected {
       background: var(--py-blue-dim);
-      border-color: rgba(75, 139, 190, 0.52);
+      border-color: rgba(75, 139, 190, 0.55);
     }
 
     .tier-qty {
@@ -614,7 +506,7 @@
     .tier-price-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .tier-price {
@@ -626,26 +518,26 @@
 
     .tier-per-g {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-3);
     }
 
-    .tier-check {
-      width: 22px;
-      height: 22px;
+    .tier-plus {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 212, 59, 0.45);
+      border: 1px solid rgba(255, 212, 59, 0.48);
       color: var(--py-yellow);
       font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .tier-row.selected .tier-check {
+    .tier-row.selected .tier-plus {
       background: var(--py-blue);
       border-color: var(--py-blue);
       color: #fff;
@@ -657,23 +549,24 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-radius: var(--radius-sm);
-      background: var(--py-yellow-dim);
-      border: 1px dashed rgba(255, 212, 59, 0.4);
+      background: rgba(255, 212, 59, 0.05);
+      border: 1px dashed rgba(255, 212, 59, 0.35);
       color: var(--py-yellow);
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
       margin-bottom: 12px;
       transition: all 0.16s ease;
     }
 
     .ask-qty-btn:hover {
-      background: rgba(255, 212, 59, 0.18);
-      border-color: rgba(255, 212, 59, 0.65);
+      background: rgba(255, 212, 59, 0.12);
+      border-color: rgba(255, 212, 59, 0.6);
     }
 
     .contact-btn {
@@ -699,81 +592,6 @@
     .contact-btn:hover {
       transform: translateY(-1px);
       box-shadow: 0 6px 26px rgba(75, 139, 190, 0.42);
-    }
-
-    /* CARRELLO RAPIDO (SENZA ACCOUNT) */
-    .cart-summary-bar {
-      position: fixed;
-      bottom: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 648px;
-      z-index: 44;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-3);
-      border: 1px solid rgba(75, 139, 190, 0.42);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
-    }
-
-    .cart-summary-bar.visible {
-      display: flex;
-    }
-
-    .cart-bar-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .cart-bar-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--py-blue-light);
-      text-transform: uppercase;
-    }
-
-    .cart-bar-sub {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .cart-bar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cart-clear-btn {
-      padding: 8px 10px;
-      border-radius: var(--radius-xs);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-2);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cart-send-btn {
-      padding: 9px 14px;
-      border-radius: var(--radius-xs);
-      border: none;
-      background: linear-gradient(135deg, var(--py-blue), #3b76a8);
-      color: #fff;
-      font-family: var(--font);
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
     }
 
     /* INFO & TOS */
@@ -1153,7 +971,7 @@
       display: flex;
       align-items: center;
       justify-content: space-around;
-      background: rgba(15, 17, 23, 0.92);
+      background: rgba(15, 17, 23, 0.94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
@@ -1171,7 +989,7 @@
       font-family: var(--font);
       font-size: 10.5px;
       font-weight: 600;
-      padding: 5px 14px;
+      padding: 6px 14px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -1182,8 +1000,8 @@
     }
 
     .nav-btn.active {
-      color: var(--py-blue-light);
-      background: var(--py-blue-dim);
+      color: var(--text);
+      background: var(--surface-2);
     }
 
     /* TOAST */
@@ -1220,22 +1038,18 @@
     <!-- HEADER -->
     <header class="header" id="mainTopbar">
       <div class="header-inner">
-        <div class="brand-center">
-          <div class="logo-ring" id="headerLogo">
-            <video class="logo-img" src="python_gif.mov" autoplay loop muted playsinline preload="auto"></video>
-          </div>
-          <div>
-            <h1 class="brand-title">Python ITA</h1>
-            <div class="brand-tagline">
-              <span class="tag-pill-header">Qualità verificata</span>
-              <span class="tag-dot"></span>
-              <span class="tag-pill-header">Tracked Shipping</span>
-            </div>
-          </div>
+        <div class="brand-left">
+          <div class="brand-title">Python</div>
+          <div class="brand-sub">ITA</div>
         </div>
-        <div class="header-meta">
-          <span class="status-badge"><span class="status-dot"></span>24/7 ACTIVE</span>
-          <span class="region-badge">IT / EU</span>
+
+        <div class="logo-ring" id="headerLogo">
+          <video class="logo-img" src="python_gif.mov" autoplay loop muted playsinline preload="auto"></video>
+        </div>
+
+        <div class="header-right">
+          <div class="worldwide-title">Worldwide</div>
+          <div class="worldwide-sub">SHIPPING</div>
         </div>
       </div>
     </header>
@@ -1243,10 +1057,7 @@
     <!-- HOME -->
     <section id="view-home" class="view active">
       <div class="category-bar" id="categoryChips">
-        <button class="cat-pill active" data-cat="all">Tutti</button>
-        <button class="cat-pill" data-cat="hash">Hash</button>
-        <button class="cat-pill" data-cat="weed">Weed</button>
-        <button class="cat-pill" data-cat="vape">Vape</button>
+        <button class="cat-pill active" data-cat="thc">THC</button>
       </div>
       <div class="catalog-grid" id="productsGrid"></div>
     </section>
@@ -1254,7 +1065,7 @@
     <!-- DETTAGLIO PRODOTTO -->
     <section id="view-detail" class="view">
       <div class="detail-top-bar">
-        <button class="back-btn" id="closeDetailBtn" title="Torna al catalogo">
+        <button class="back-btn" id="closeDetailBtn" title="Torna a Home">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
         </button>
       </div>
@@ -1264,24 +1075,20 @@
       </div>
 
       <div class="detail-badges">
-        <span class="detail-farm" id="detailBadge">WEED</span>
+        <span class="detail-cat" id="detailBadge">HASH</span>
         <span class="detail-oos" id="detailOosBadge" style="display:none;">OUT OF STOCK</span>
       </div>
 
-      <h2 class="detail-name" id="detailTitle">TROPICANA CHERRY</h2>
-      <div class="detail-from" id="detailFrom">Prezzo: <strong>A partire da €80</strong></div>
-      <p class="detail-desc" id="detailDesc">Terpene fresco e intenso</p>
+      <h2 class="detail-name" id="detailTitle">FROZEN FLOWER FARM</h2>
+      <div class="detail-from" id="detailFrom">Prezzo: <strong>A partire da €100</strong></div>
 
-      <div class="shipping-banner">🇮🇹 SPEDIZIONE TRACCIATA DA ITALIA</div>
-
-      <div class="tiers-section-label">Seleziona quantità (tocca per aggiungere o selezionare)</div>
       <div class="tier-list" id="qtyList"></div>
 
-      <button class="ask-qty-btn" id="askOtherQtyBtn">RICHIEDI UN'ALTRA QUANTITÀ</button>
+      <button class="ask-qty-btn" id="askOtherQtyBtn">ASK FOR ANOTHER QUANTITY</button>
 
       <a class="contact-btn" id="detailContactBtn" href="https://t.me/Pitoneaustrale" target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        <span>Contatta su Telegram</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Contatta</span>
       </a>
     </section>
 
@@ -1294,23 +1101,12 @@
       <div class="info-section">
         <div class="info-block">
           <div class="info-block-header">
-            <div class="info-block-icon">📦</div>
-            <div class="info-block-title">Ordini &amp; Garanzia</div>
-          </div>
-          <div class="info-block-body">
-            Si accettano ordini <strong>24/7</strong> tramite contatto diretto Telegram. Per pacchi persi o sequestrati è prevista copertura dedicata:
-            <div><span class="info-highlight">RESHIP 100%</span></div>
-          </div>
-        </div>
-
-        <div class="info-block">
-          <div class="info-block-header">
             <div class="info-block-icon">🚚</div>
-            <div class="info-block-title">Spedizione Tracciata</div>
+            <div class="info-block-title">Spedizione &amp; Pagamenti</div>
           </div>
           <div class="info-block-body">
-            Spedizioni effettuate con <strong>CORRIERE TRACCIATO</strong> indipendentemente dal quantitativo ordinato.
-            <div><span class="info-highlight">CORRIERE 20€ 💰</span></div>
+            <strong>Spedizione gratuita</strong> con pagamento in <strong>cripto</strong> oppure pagamento in <strong>contanti alla consegna Poste Italiane (+20€)</strong>.
+            <div><span class="info-highlight">SPEDIZIONE GRATUITA • POSTE ITALIANE CONTRASSEGNO +20€</span></div>
           </div>
         </div>
 
@@ -1320,6 +1116,8 @@
             <div class="info-block-title">Regolamento &amp; Politiche</div>
           </div>
           <div class="tos-list">
+            <div class="tos-item positive"><span class="tos-badge">[OK]</span><span>SPEDIZIONE GRATUITA</span></div>
+            <div class="tos-item positive"><span class="tos-badge">[OK]</span><span>PAGAMENTO IN CRIPTO OPPURE PAGAMENTO IN CONTANTI ALLA CONSEGNA POSTE ITALIANE +20 EURO</span></div>
             <div class="tos-item positive"><span class="tos-badge">[OK]</span><span>RESHIP 100% PER NOSTRO ERRORE</span></div>
             <div class="tos-item negative"><span class="tos-badge">[NO]</span><span>NO REFUND PER INDIRIZZO/DESTINATARIO ERRATO (ERRORE ACQUIRENTE)</span></div>
             <div class="tos-item negative"><span class="tos-badge">[NO]</span><span>NO REFUND PER MANCATO RITIRO</span></div>
@@ -1345,9 +1143,9 @@
 
       <div class="fb-hero">
         <div class="fb-hero-left">
-          <div class="fb-big-num" id="avgRating">5.0</div>
+          <div class="fb-big-num" id="avgRating">4.8</div>
           <div class="fb-big-stars">★★★★★</div>
-          <div class="fb-big-count" id="totalReviewsLabel">14 recensioni</div>
+          <div class="fb-big-count" id="totalReviewsLabel">18 recensioni</div>
         </div>
         <div class="fb-hero-bars" id="ratingBars"></div>
       </div>
@@ -1382,7 +1180,7 @@
           <div class="contact-left">
             <div class="contact-icon">TG</div>
             <div>
-              <div class="contact-label">Telegram Backup</div>
+              <div class="contact-label">Telegram Pagamenti</div>
               <a class="contact-value" href="https://t.me/arsss_up28" target="_blank" rel="noopener">@arsss_up28</a>
             </div>
           </div>
@@ -1403,23 +1201,11 @@
     </section>
   </div>
 
-  <!-- BARRA RIEPILOGO SELEZIONE RAPIDA (SENZA ACCOUNT) -->
-  <div class="cart-summary-bar" id="quickSelectionBar">
-    <div class="cart-bar-left">
-      <span class="cart-bar-title" id="quickSelTitle">Selezione attiva</span>
-      <span class="cart-bar-sub" id="quickSelSub">1 articolo selezionato</span>
-    </div>
-    <div class="cart-bar-actions">
-      <button class="cart-clear-btn" id="clearQuickSelBtn">Reset</button>
-      <a class="cart-send-btn" id="sendQuickSelBtn" href="https://t.me/Pitoneaustrale" target="_blank" rel="noopener">Invia su TG</a>
-    </div>
-  </div>
-
   <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-view="home">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-      <span>Catalogo</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
     </button>
     <button class="nav-btn" data-view="tos">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -1458,154 +1244,97 @@
 
     enforceSilentVideo(document.getElementById("headerLogo")?.querySelector("video"));
 
-    const WEED_BASE_TIERS = [
-      { qty: "10g", price: "€80", numPrice: 80, unit: "8€/g" },
-      { qty: "25g", price: "€150", numPrice: 150, unit: "6€/g" },
-      { qty: "50g", price: "€280", numPrice: 280, unit: "5,6€/g" },
-      { qty: "100g", price: "€480", numPrice: 480, unit: "4,8€/g" },
-      { qty: "250g", price: "€1100", numPrice: 1100, unit: "4,4€/g" }
+    const FROZEN_FLOWER_TIERS = [
+      { qty: "10g", price: "€100", unit: "10€/g" },
+      { qty: "25g", price: "€200", unit: "8€/g" },
+      { qty: "50g", price: "€350", unit: "7€/g" },
+      { qty: "100g", price: "€680", unit: "6,8€/g" },
+      { qty: "200g", price: "€1300", unit: "6,5€/g" },
+      { qty: "300g", price: "€1900", unit: "6,33€/g" }
     ];
 
-    const WEED_LOWER_TIERS = [
-      { qty: "10g", price: "€75", numPrice: 75, unit: "7,5€/g" },
-      { qty: "25g", price: "€140", numPrice: 140, unit: "5,6€/g" },
-      { qty: "50g", price: "€260", numPrice: 260, unit: "5,2€/g" },
-      { qty: "100g", price: "€450", numPrice: 450, unit: "4,5€/g" },
-      { qty: "250g", price: "€1020", numPrice: 1020, unit: "4,08€/g" }
+    const CALIS_TIERS = [
+      { qty: "10g", price: "€80", unit: "8€/g" },
+      { qty: "25g", price: "€150", unit: "6€/g" },
+      { qty: "50g", price: "€280", unit: "5,6€/g" },
+      { qty: "100g", price: "€480", unit: "4,8€/g" },
+      { qty: "250g", price: "€1100", unit: "4,4€/g" }
     ];
 
-    const WEED_LOWEST_TIERS = [
-      { qty: "10g", price: "€70", numPrice: 70, unit: "7€/g" },
-      { qty: "25g", price: "€130", numPrice: 130, unit: "5,2€/g" },
-      { qty: "50g", price: "€240", numPrice: 240, unit: "4,8€/g" },
-      { qty: "100g", price: "€410", numPrice: 410, unit: "4,1€/g" },
-      { qty: "250g", price: "€930", numPrice: 930, unit: "3,72€/g" }
-    ];
-
-    const HASH_PHOTO_TIERS = [
-      { qty: "25g", price: "€120", numPrice: 120, unit: "4,8€/g" },
-      { qty: "50g", price: "€200", numPrice: 200, unit: "4€/g" },
-      { qty: "100g", price: "€380", numPrice: 380, unit: "3,8€/g" },
-      { qty: "200g", price: "€700", numPrice: 700, unit: "3,5€/g" },
-      { qty: "500g", price: "€1500", numPrice: 1500, unit: "3€/g" },
-      { qty: "1kg", price: "€2750", numPrice: 2750, unit: "2,75€/g" }
-    ];
-
-    const HASH_HIGHER_TIERS = [
-      { qty: "25g", price: "€160", numPrice: 160, unit: "6,4€/g" },
-      { qty: "50g", price: "€280", numPrice: 280, unit: "5,6€/g" },
-      { qty: "100g", price: "€520", numPrice: 520, unit: "5,2€/g" },
-      { qty: "200g", price: "€960", numPrice: 960, unit: "4,8€/g" },
-      { qty: "500g", price: "€2100", numPrice: 2100, unit: "4,2€/g" },
-      { qty: "1kg", price: "€3850", numPrice: 3850, unit: "3,85€/g" }
+    const DRY_VETRATO_TIERS = [
+      { qty: "10g", price: "€220", unit: "22€/g" },
+      { qty: "25g", price: "€500", unit: "20€/g" },
+      { qty: "50g", price: "€900", unit: "18€/g" },
+      { qty: "100g", price: "€1600", unit: "16€/g" }
     ];
 
     const VAPE_TIERS = [
-      { qty: "1pz", price: "€40", numPrice: 40, unit: "40€/pz" },
-      { qty: "3pz", price: "€110", numPrice: 110, unit: "36,6€/pz" },
-      { qty: "5pz", price: "€175", numPrice: 175, unit: "35€/pz" },
-      { qty: "10pz", price: "€320", numPrice: 320, unit: "32€/pz" }
+      { qty: "1pz", price: "€40", unit: "40€/pz" },
+      { qty: "3pz", price: "€110", unit: "36,6€/pz" },
+      { qty: "5pz", price: "€175", unit: "35€/pz" },
+      { qty: "10pz", price: "€320", unit: "32€/pz" }
     ];
 
     const ITEMS = [
       {
-        id: "tropicana-cherry",
-        title: "TROPICANA CHERRY",
-        category: "weed",
-        badge: "WEED",
+        id: "cookies-gelato",
+        title: "COOKIES GELATO",
+        category: "thc",
+        badge: "CALIS PA",
         outOfStock: false,
-        priceLabel: "Da €80",
-        desc: "Terpene fresco e intenso",
-        src: "new_APP_media/wd1.mov",
-        tiers: WEED_BASE_TIERS
+        priceLabel: "A partire da €80",
+        src: "new_APP_media/cookies_gelato.mov",
+        tiers: CALIS_TIERS
       },
       {
-        id: "gummy-bearz",
-        title: "GUMMY BEARZ",
-        category: "weed",
-        badge: "WEED",
-        outOfStock: false,
-        priceLabel: "Da €80",
-        desc: "Profilo dolce e intenso",
-        src: "new_APP_media/wd2.mov",
-        tiers: WEED_BASE_TIERS
-      },
-      {
-        id: "apple-fritter",
-        title: "APPLE FRITTER",
-        category: "weed",
-        badge: "WEED",
-        outOfStock: false,
-        priceLabel: "Da €75",
-        desc: "Aroma fruttato e avvolgente",
-        src: "new_APP_media/wd3.mov",
-        tiers: WEED_LOWER_TIERS
-      },
-      {
-        id: "tropicana-boof",
-        title: "TROPICANA BOOF",
-        category: "weed",
-        badge: "WEED",
-        outOfStock: false,
-        priceLabel: "Da €70",
-        desc: "Selezione agrumata e intensa",
-        src: "new_APP_media/copy_01D7AB4F-3202-4A16-9220-8C8211D90D67.mov",
-        tiers: WEED_LOWEST_TIERS
-      },
-      {
-        id: "cherry-oos",
-        title: "CHERRY",
-        category: "weed",
-        badge: "WEED",
-        outOfStock: true,
-        priceLabel: "OUT OF STOCK",
-        desc: "Attualmente non disponibile",
-        src: "new_APP_media/copy_9BA812FA-D60B-4091-896D-BF306F1F5223.mov",
-        tiers: WEED_BASE_TIERS
-      },
-      {
-        id: "dry-nevilles-2026",
-        title: "DRY NEVILLE'S 2026",
-        category: "hash",
+        id: "frozen-flower-farm",
+        title: "FROZEN FLOWER FARM",
+        category: "thc",
         badge: "HASH",
         outOfStock: false,
-        priceLabel: "Da €120",
-        desc: "Dry lavorato e costante",
-        src: "new_APP_media/copy_655EF27A-B411-4087-A56D-0D09CB3CA7B0.mov",
-        tiers: HASH_PHOTO_TIERS
-      },
-      {
-        id: "frozen-sift-90u",
-        title: "FROZEN SIFT 90U",
-        category: "hash",
-        badge: "HASH",
-        outOfStock: false,
-        priceLabel: "Da €160",
-        desc: "Setacciatura 90u ad alta resa",
+        priceLabel: "A partire da €100",
         src: "new_APP_media/frozen90u.mov",
-        tiers: HASH_HIGHER_TIERS
+        tiers: FROZEN_FLOWER_TIERS
       },
       {
-        id: "dry-panucci-farmz",
-        title: "DRY PANUCCI FARMZ",
-        category: "hash",
+        id: "dry-vetrato",
+        title: "DRY VETRATO",
+        category: "thc",
         badge: "HASH",
-        outOfStock: true,
-        priceLabel: "OUT OF STOCK",
-        desc: "Attualmente non disponibile",
-        src: "new_APP_media/dry_panuccifarm.mov",
-        tiers: HASH_PHOTO_TIERS
+        outOfStock: false,
+        priceLabel: "A partire da €220",
+        src: "new_APP_media/dry_vetrato.mov",
+        tiers: DRY_VETRATO_TIERS
       },
       {
-        id: "vape-big-ripper",
-        title: 'VAPE THC "BIG RIPPER" 1G',
-        category: "vape",
+        id: "vape-thc-big-ripper-1gr",
+        title: 'VAPE THC "BIG RIPPER" 1GR',
+        category: "thc",
         badge: "VAPE",
-        outOfStock: false,
-        priceLabel: "Da €40",
-        desc: "Cartuccia 1G pronta all'uso",
+        outOfStock: true,
+        priceLabel: "A partire da €40",
         src: "new_APP_media/copy_4D52DF26-A548-492D-8AB2-85EF70280FF8.mov",
         tiers: VAPE_TIERS
+      },
+      {
+        id: "cherry",
+        title: "CHERRY",
+        category: "thc",
+        badge: "CALIS PA",
+        outOfStock: true,
+        priceLabel: "A partire da €80",
+        src: "new_APP_media/copy_9BA812FA-D60B-4091-896D-BF306F1F5223.mov",
+        tiers: CALIS_TIERS
+      },
+      {
+        id: "tropicana-cherry",
+        title: "TROPICANA CHERRY",
+        category: "thc",
+        badge: "CALIS PA",
+        outOfStock: true,
+        priceLabel: "A partire da €80",
+        src: "new_APP_media/wd1.mov",
+        tiers: CALIS_TIERS
       }
     ];
 
@@ -1616,20 +1345,23 @@
       { author: "@samu_v", stars: 5, products: ["Dry"], text: "Secondo ordine sul Dry, sempre costante e con un profilo pulito.", date: "Nov 2026" },
       { author: "Anonimo", stars: 5, products: ["Dry"], text: "Ottimo rapporto qualità/prezzo sul Dry, arrivato nei tempi previsti.", date: "Nov 2026" },
       { author: "@davide_t", stars: 5, products: ["Dry"], text: "Dry solido e ben curato, tutto come descritto e tracking preciso.", date: "Nov 2026" },
-      { author: "@andrea_b", stars: 5, products: ["Weed"], text: "Fiori profumatissimi e ben chiusi, consegna rapida senza problemi.", date: "Nov 2026" },
-      { author: "Anonimo", stars: 5, products: ["Weed"], text: "Selezione ottima, resa pulita e gestione dell'ordine veloce.", date: "Nov 2026" },
+      { author: "@andrea_b", stars: 5, products: ["Calis PA"], text: "Fiori profumatissimi e ben chiusi, consegna rapida senza problemi.", date: "Nov 2026" },
+      { author: "Anonimo", stars: 5, products: ["Calis PA"], text: "Selezione ottima, resa pulita e gestione dell'ordine veloce.", date: "Nov 2026" },
       { author: "@matteo_k", stars: 5, products: ["Vape"], text: "Cartuccia comoda e resa costante, arrivata integra e nei tempi.", date: "Nov 2026" },
       { author: "Anonimo", stars: 5, products: ["Frozen", "Dry"], text: "Accoppiata Frozen e Dry impeccabile, serietà e pacco super curato.", date: "Nov 2026" },
-      { author: "@luca_m", stars: 5, products: ["Weed"], text: "Terpeni intensi e cime ben curate, spedizione tracciata puntuale.", date: "Dic 2026" },
+      { author: "@luca_m", stars: 5, products: ["Calis PA"], text: "Terpeni intensi e cime ben curate, spedizione tracciata puntuale.", date: "Dic 2026" },
       { author: "Anonimo", stars: 5, products: ["Dry"], text: "Dry molto valido, lavorazione pulita e zero ritardi nella consegna.", date: "Dic 2026" },
       { author: "@simone_p", stars: 5, products: ["Frozen"], text: "Frozen top di gamma, profumo deciso e imballaggio perfetto.", date: "Dic 2026" },
-      { author: "Anonimo", stars: 5, products: ["Vape"], text: "Pratico e affidabile, ordine evaso in fretta e tutto conforme.", date: "Dic 2026" }
+      { author: "Anonimo", stars: 5, products: ["Vape"], text: "Pratico e affidabile, ordine evaso in fretta e tutto conforme.", date: "Dic 2026" },
+      { author: "@filo_88", stars: 4, products: ["Dry"], text: "Buon prodotto e imballo discreto, tracking arrivato un po' tardi ma tutto ok.", date: "Dic 2026" },
+      { author: "Anonimo", stars: 4, products: ["Frozen"], text: "Qualità solida e profumo intenso, consegna leggermente lenta ma precisa.", date: "Dic 2026" },
+      { author: "@ale_d", stars: 4, products: ["Calis PA"], text: "Cime belle e ben tenute, buon servizio nel complesso.", date: "Dic 2026" },
+      { author: "Anonimo", stars: 4, products: ["Vape"], text: "Tutto regolare e ben confezionato, risposta rapida su Telegram.", date: "Dic 2026" }
     ];
 
-    let activeCategory = "all";
+    let activeCategory = "thc";
     let currentDetailItem = null;
     let selectedTierIndex = null;
-    let quickBag = [];
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -1638,39 +1370,6 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
     }
-
-    function updateQuickBagBar() {
-      const bar = document.getElementById("quickSelectionBar");
-      const titleEl = document.getElementById("quickSelTitle");
-      const subEl = document.getElementById("quickSelSub");
-      const sendBtn = document.getElementById("sendQuickSelBtn");
-
-      if (!quickBag.length) {
-        bar.classList.remove("visible");
-        return;
-      }
-
-      const totalEur = quickBag.reduce((acc, item) => acc + item.numPrice, 0);
-      titleEl.textContent = `${quickBag.length} ${quickBag.length === 1 ? "articolo" : "articoli"} • Totale €${totalEur}`;
-      subEl.textContent = quickBag.map(i => `${i.title} (${i.qty})`).join(" + ");
-
-      const lines = quickBag.map(i => `• ${i.title} — ${i.qty} (${i.price})`).join("\n");
-      const message = `Ciao, vorrei ordinare:\n${lines}\nTotale stimato: €${totalEur} (+ €20 corriere)`;
-      sendBtn.href = `https://t.me/Pitoneaustrale?text=${encodeURIComponent(message)}`;
-
-      bar.classList.add("visible");
-    }
-
-    document.getElementById("clearQuickSelBtn").addEventListener("click", () => {
-      quickBag = [];
-      selectedTierIndex = null;
-      if (currentDetailItem) {
-        renderQuantityRows(currentDetailItem);
-        updateDetailContactLink();
-      }
-      updateQuickBagBar();
-      showToast("Selezione azzerata");
-    });
 
     function switchView(viewName, options = {}) {
       const { keepDetailItem = false } = options;
@@ -1707,20 +1406,20 @@
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      const filtered = activeCategory === "all"
+      const filtered = activeCategory === "thc"
         ? ITEMS
         : ITEMS.filter(item => item.category === activeCategory);
 
       grid.innerHTML = filtered.map(item => `
-        <article class="product-card ${item.outOfStock ? "oos" : ""}" data-id="${item.id}">
+        <article class="product-card" data-id="${item.id}">
           <div class="product-thumb-wrap">
             <video class="product-thumb" src="${item.src}" autoplay loop muted playsinline preload="metadata"></video>
-            <span class="product-farm-badge">${item.badge}</span>
+            <span class="product-cat-badge">${item.badge}</span>
             ${item.outOfStock ? '<span class="product-oos-badge">OUT OF STOCK</span>' : ""}
           </div>
           <div class="product-info">
             <div class="product-name">${item.title}</div>
-            <div class="product-price-hint ${item.outOfStock ? "oos-text" : ""}">${item.priceLabel}</div>
+            <div class="product-price-hint">${item.priceLabel}</div>
           </div>
         </article>
       `).join("");
@@ -1744,16 +1443,21 @@
       });
     });
 
+    function buildOrderMessage(item, tier) {
+      if (!item) return "https://t.me/Pitoneaustrale";
+      const text = tier
+        ? `Ciao, vorrei ordinare ${item.title} - ${tier.qty} (${tier.price})`
+        : `Ciao, vorrei info su ${item.title}`;
+      return `https://t.me/Pitoneaustrale?text=${encodeURIComponent(text)}`;
+    }
+
     function updateDetailContactLink() {
       const btn = document.getElementById("detailContactBtn");
       if (!btn || !currentDetailItem) return;
-
-      let text = `Ciao, vorrei info su ${currentDetailItem.title}`;
-      if (selectedTierIndex !== null && currentDetailItem.tiers[selectedTierIndex]) {
-        const t = currentDetailItem.tiers[selectedTierIndex];
-        text = `Ciao, vorrei ordinare ${currentDetailItem.title} - ${t.qty} (${t.price})`;
-      }
-      btn.href = `https://t.me/Pitoneaustrale?text=${encodeURIComponent(text)}`;
+      const tier = (selectedTierIndex !== null && currentDetailItem.tiers[selectedTierIndex])
+        ? currentDetailItem.tiers[selectedTierIndex]
+        : null;
+      btn.href = buildOrderMessage(currentDetailItem, tier);
     }
 
     function renderQuantityRows(item) {
@@ -1768,7 +1472,7 @@
                 <span class="tier-price">${tier.price}</span>
                 <span class="tier-per-g">(${tier.unit})</span>
               </div>
-              <div class="tier-check">${isSelected ? "✓" : "+"}</div>
+              <div class="tier-plus">${isSelected ? "✓" : "+"}</div>
             </div>
           </div>
         `;
@@ -1776,43 +1480,20 @@
 
       list.querySelectorAll(".tier-row").forEach(row => {
         row.addEventListener("click", () => {
-          if (item.outOfStock) {
-            showToast("Prodotto attualmente Out of Stock");
-            return;
-          }
           const idx = Number(row.dataset.idx);
           const tier = item.tiers[idx];
-
-          if (selectedTierIndex === idx) {
-            selectedTierIndex = null;
-            quickBag = quickBag.filter(entry => !(entry.id === item.id && entry.qty === tier.qty));
-          } else {
-            selectedTierIndex = idx;
-            quickBag = quickBag.filter(entry => entry.id !== item.id);
-            quickBag.push({
-              id: item.id,
-              title: item.title,
-              qty: tier.qty,
-              price: tier.price,
-              numPrice: tier.numPrice
-            });
-            showToast(`Aggiunto: ${item.title} (${tier.qty})`);
-          }
-
+          selectedTierIndex = idx;
           renderQuantityRows(item);
           updateDetailContactLink();
-          updateQuickBagBar();
+          const url = buildOrderMessage(item, tier);
+          window.open(url, "_blank", "noopener");
         });
       });
     }
 
     function openDetail(item) {
       currentDetailItem = item;
-      const existingEntry = quickBag.find(entry => entry.id === item.id);
-      selectedTierIndex = existingEntry
-        ? item.tiers.findIndex(t => t.qty === existingEntry.qty)
-        : null;
-      if (selectedTierIndex === -1) selectedTierIndex = null;
+      selectedTierIndex = null;
 
       const video = document.getElementById("detailVideo");
       enforceSilentVideo(video);
@@ -1825,15 +1506,7 @@
       oosBadge.style.display = item.outOfStock ? "inline-block" : "none";
 
       document.getElementById("detailTitle").textContent = item.title;
-
-      const fromEl = document.getElementById("detailFrom");
-      if (item.outOfStock) {
-        fromEl.innerHTML = `Stato: <strong style="color:var(--red);">OUT OF STOCK</strong>`;
-      } else {
-        fromEl.innerHTML = `Prezzo: <strong>${item.priceLabel}</strong>`;
-      }
-
-      document.getElementById("detailDesc").textContent = item.desc;
+      document.getElementById("detailFrom").innerHTML = `Prezzo: <strong>${item.priceLabel}</strong>`;
 
       renderQuantityRows(item);
       updateDetailContactLink();
