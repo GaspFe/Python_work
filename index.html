@@ -308,16 +308,17 @@
       position: absolute;
       top: 10px;
       left: 10px;
+      z-index: 2;
       font-family: var(--mono);
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text);
-      background: rgba(12, 14, 20, 0.78);
+      color: var(--py-yellow);
+      background: rgba(12, 14, 20, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 212, 59, 0.28);
       padding: 4px 8px;
       border-radius: 6px;
     }
@@ -1098,6 +1099,7 @@
       <div class="category-bar" id="categoryChips">
         <button class="cat-pill active" data-cat="thc">THC</button>
         <button class="cat-pill" data-cat="stimulants">STIMULANTS</button>
+        <button class="cat-pill" data-cat="psychedelics">PSYCHEDELICS</button>
       </div>
       <div class="catalog-grid" id="productsGrid"></div>
     </section>
@@ -1364,6 +1366,36 @@
         priceLabel: "A partire da €40",
         src: "new_APP_media/product_VAPE_1792782176513.mp4",
         tiers: VAPE_TIERS
+      },
+      {
+        id: "promo-coca-hq-94",
+        title: "🎄🎅 PROMO COCA HQ .94%",
+        category: "stimulants",
+        badge: "COCAINE",
+        outOfStock: false,
+        priceLabel: "A partire da €200",
+        src: "new_APP_media/product_COCAINA_1796593617829.mp4",
+        tiers: [
+          { qty: "3g", price: "€200", unit: "66,6€/g" },
+          { qty: "5g", price: "€310", unit: "62€/g" },
+          { qty: "10g", price: "€580", unit: "58€/g" },
+          { qty: "25g", price: "€1350", unit: "54€/g" }
+        ]
+      },
+      {
+        id: "tussi-pink",
+        title: "TUSSI PINK",
+        category: "stimulants",
+        badge: "TUSSI",
+        outOfStock: false,
+        priceLabel: "A partire da €130",
+        src: "new_APP_media/product_TUSSI_1790623675456.mp4",
+        tiers: [
+          { qty: "5g", price: "€130", unit: "26€/g" },
+          { qty: "10g", price: "€240", unit: "24€/g" },
+          { qty: "25g", price: "€550", unit: "22€/g" },
+          { qty: "50g", price: "€1000", unit: "20€/g" }
+        ]
       }
     ];
 
@@ -1440,7 +1472,7 @@
       if (!filtered.length) {
         grid.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--text-3); font-family: var(--mono); font-size: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);">
-            NESSUN PRODOTTO IN STIMULANTS AL MOMENTO
+            NESSUN PRODOTTO IN ${activeCategory.toUpperCase()} AL MOMENTO
           </div>
         `;
         return;
