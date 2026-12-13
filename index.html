@@ -322,20 +322,59 @@
       border-radius: 6px;
     }
 
+    .product-card.is-oos .product-thumb-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 7, 10, 0.62);
+      backdrop-filter: grayscale(0.45) brightness(0.68);
+      -webkit-backdrop-filter: grayscale(0.45) brightness(0.68);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .product-card.is-oos .product-info {
+      opacity: 0.72;
+    }
+
     .product-oos-badge {
       position: absolute;
       bottom: 10px;
       left: 10px;
+      z-index: 2;
       font-family: var(--mono);
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #ff6b6b;
-      background: rgba(24, 10, 12, 0.9);
-      border: 1px solid rgba(229, 72, 77, 0.55);
+      background: rgba(28, 9, 12, 0.92);
+      border: 1px solid rgba(229, 72, 77, 0.65);
       padding: 4px 8px;
       border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .detail-video-frame.is-oos {
+      position: relative;
+    }
+
+    .detail-video-frame.is-oos::after {
+      content: 'OUT OF STOCK';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 7, 10, 0.64);
+      backdrop-filter: grayscale(0.45) brightness(0.68);
+      -webkit-backdrop-filter: grayscale(0.45) brightness(0.68);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #ff6b6b;
+      pointer-events: none;
     }
 
     .product-info {
@@ -1058,6 +1097,7 @@
     <section id="view-home" class="view active">
       <div class="category-bar" id="categoryChips">
         <button class="cat-pill active" data-cat="thc">THC</button>
+        <button class="cat-pill" data-cat="stimulants">STIMULANTS</button>
       </div>
       <div class="catalog-grid" id="productsGrid"></div>
     </section>
@@ -1290,7 +1330,7 @@
         title: "CHERRY",
         category: "thc",
         badge: "CALISPAIN",
-        outOfStock: false,
+        outOfStock: true,
         priceLabel: "A partire da €80",
         src: "new_APP_media/product_CHERRY_1792662201759.mp4",
         tiers: CALIS_TIERS
@@ -1300,7 +1340,7 @@
         title: "TROPICANA CHERRY",
         category: "thc",
         badge: "CALISPAIN",
-        outOfStock: false,
+        outOfStock: true,
         priceLabel: "A partire da €80",
         src: "new_APP_media/product_TROPICANA.CHERRY_1792661673791.mp4",
         tiers: CALIS_TIERS
@@ -1320,7 +1360,7 @@
         title: 'VAPE THC "BIG RIPPER" 1GR',
         category: "thc",
         badge: "VAPE",
-        outOfStock: false,
+        outOfStock: true,
         priceLabel: "A partire da €40",
         src: "new_APP_media/product_VAPE_1792782176513.mp4",
         tiers: VAPE_TIERS
@@ -1395,12 +1435,19 @@
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      const filtered = activeCategory === "thc"
-        ? ITEMS
-        : ITEMS.filter(item => item.category === activeCategory);
+      const filtered = ITEMS.filter(item => item.category === activeCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--text-3); font-family: var(--mono); font-size: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);">
+            NESSUN PRODOTTO IN STIMULANTS AL MOMENTO
+          </div>
+        `;
+        return;
+      }
 
       grid.innerHTML = filtered.map(item => `
-        <article class="product-card" data-id="${item.id}">
+        <article class="product-card ${item.outOfStock ? "is-oos" : ""}" data-id="${item.id}">
           <div class="product-thumb-wrap">
             <video class="product-thumb" src="${item.src}" autoplay loop muted playsinline preload="metadata"></video>
             <span class="product-cat-badge">${item.badge}</span>
@@ -1493,6 +1540,10 @@
       document.getElementById("detailBadge").textContent = item.badge;
       const oosBadge = document.getElementById("detailOosBadge");
       oosBadge.style.display = item.outOfStock ? "inline-block" : "none";
+      const videoFrame = document.querySelector(".detail-video-frame");
+      if (videoFrame) {
+        videoFrame.classList.toggle("is-oos", Boolean(item.outOfStock));
+      }
 
       document.getElementById("detailTitle").textContent = item.title;
       document.getElementById("detailFrom").innerHTML = `Prezzo: <strong>${item.priceLabel}</strong>`;
