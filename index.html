@@ -681,9 +681,22 @@
       line-height: 1.65;
     }
 
+    .payment-bullets {
+      list-style: disc;
+      padding-left: 18px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
     .info-highlight {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 10px;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 600;
@@ -1147,8 +1160,14 @@
             <div class="info-block-title">Spedizione &amp; Pagamenti</div>
           </div>
           <div class="info-block-body">
-            <strong>Spedizione gratuita</strong> con pagamento in <strong>cripto</strong> oppure <strong>pagamento alla consegna (+40€)</strong>.
-            <div><span class="info-highlight">SPEDIZIONE GRATUITA • PAGAMENTO ALLA CONSEGNA +40€</span></div>
+            <div><strong>FREE SHIPPING</strong></div>
+            <div style="margin-top: 8px;"><strong>PAGAMENTI ACCETTATI:</strong></div>
+            <ul class="payment-bullets">
+              <li>CRYPTO</li>
+              <li>SHIP CONTANTI +20 EUR</li>
+              <li>PAGAMENTO ALLA CONSEGNA +40 EURO</li>
+            </ul>
+            <div><span class="info-highlight">FREE SHIPPING • CRYPTO / SHIP CONTANTI +20 EUR / CONSEGNA +40 EURO</span></div>
           </div>
         </div>
 
@@ -1158,8 +1177,8 @@
             <div class="info-block-title">Regolamento &amp; Politiche</div>
           </div>
           <div class="tos-list">
-            <div class="tos-item positive"><span class="tos-badge">[OK]</span><span>SPEDIZIONE GRATUITA</span></div>
-            <div class="tos-item positive"><span class="tos-badge">[OK]</span><span>PAGAMENTO IN CRIPTO OPPURE PAGAMENTO ALLA CONSEGNA +40 EURO</span></div>
+            <div class="tos-item positive"><span class="tos-badge">[OK]</span><span>FREE SHIPPING</span></div>
+            <div class="tos-item positive"><span class="tos-badge">[OK]</span><span>PAGAMENTI ACCETTATI: CRYPTO • SHIP CONTANTI +20 EUR • PAGAMENTO ALLA CONSEGNA +40 EURO</span></div>
             <div class="tos-item positive"><span class="tos-badge">[OK]</span><span>RESHIP 100% PER NOSTRO ERRORE</span></div>
             <div class="tos-item negative"><span class="tos-badge">[NO]</span><span>NO REFUND PER INDIRIZZO/DESTINATARIO ERRATO (ERRORE ACQUIRENTE)</span></div>
             <div class="tos-item negative"><span class="tos-badge">[NO]</span><span>NO REFUND PER MANCATO RITIRO</span></div>
@@ -1291,7 +1310,7 @@
       { qty: "50g", price: "€280", unit: "5,6€/g" },
       { qty: "100g", price: "€540", unit: "5,4€/g" },
       { qty: "200g", price: "€1040", unit: "5,2€/g" },
-      { qty: "300g", price: "€1470", unit: "4,9€/g" }
+      { qty: "300g", price: "€1520", unit: "5,07€/g" }
     ];
 
     const CALIS_TIERS = [
